@@ -1,0 +1,20 @@
+
+# Raw Data
+
+This directory is reserved for the original dataset used in the project.
+
+## Why is the dataset not included in this repository?
+
+The original dataset contains personal and sensitive information, including patient identifiers and health-related attributes. Although the dataset is publicly available on Kaggle under the CC BY-NC-SA 4.0 license, redistributing the raw records in a public GitHub repository raises additional privacy concerns.
+
+For this reason, the CSV file is not uploaded to GitHub.
+
+## How is the data obtained?
+
+The dataset is downloaded automatically from Kaggle using KaggleHub when the notebook is executed.
+
+The notebook then saves the original CSV file in this directory:
+
+`data/raw/KaggleV2-May-2016.csv`
+
+**You do not need to download or upload the dataset manually.** Simply run the notebook, and this directory will be populated automatically.
