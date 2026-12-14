@@ -4,7 +4,7 @@
 * **Dataset Name:** Medical Appointment No Shows (`KaggleV2-May-2016.csv`)
 * **Where we got it:** Kaggle (`joniarroba/noshowappointments`, downloaded automatically via `KaggleHub`; data comes from public health clinics in Vitória, Brazil).
 * **Time Period:** Appointments scheduled between April and June 2016 (mostly May 2016).
-* **License & Usage Terms:** Open Data Commons Open Database License (`ODbL v1.0`) as listed on Kaggle; used strictly for non-commercial academic and educational analysis within the AIDE2107 course.
+* **License & Usage Terms:** `CC BY-NC-SA 4.0` (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International); used strictly for non-commercial academic and educational analysis within the AIDE2107 course.
 * **Why it fits our task:** It has over 110,000 rows, a clear binary target (`No-show`), sensitive demographic columns (`Age`, `Gender`, `Neighbourhood`), and real data quality issues that needed cleaning.
 
 ---
