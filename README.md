@@ -59,7 +59,7 @@ The committed notebook performs an 80/20 stratified train-test split and compare
 
 | Model | Accuracy | Precision (Yes) | Recall (Yes) | F1-score (Yes) | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
-| Baseline (most frequent) | 0.7981 | 0.0000 | 0.0000 | 0.0000 | 0.5000 |
+| Baseline (most frequent) | 0.7981 | 0.0000 | 0.0000 | 0.0000 | — |
 | Balanced Decision Tree | 0.5806 | 0.3009 | 0.8138 | 0.4393 | — |
 | Random Forest (300 trees) | 0.5801 | 0.3033 | 0.8324 | 0.4446 | 0.7259 |
 
