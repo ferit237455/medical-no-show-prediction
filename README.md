@@ -18,7 +18,8 @@ The project is an academic prototype. Its predictions must not be used to deny c
 medical-no-show-prediction/
 ├── README.md
 ├── prompts.md
-├── AIDE2107 Term Project Report (1).pdf
+├── AIDE2107 Term Project Report.pdf
+├── Predicting Medical Appointment No-Shows.pptx
 ├── data/
 │   ├── raw/
 │   │   └── README.md
@@ -65,7 +66,19 @@ The committed notebook performs an 80/20 stratified train-test split and compare
 
 The baseline's accuracy is misleading: it predicts the majority class (`No`) for every appointment and catches no missed appointments. The Random Forest detects a larger share of actual no-shows, but its precision is low and it generates many false positives. The project therefore reports several metrics rather than treating accuracy as the sole measure.
 
-The committed notebook uses the 300-tree Random Forest for the explainability, fairness, and privacy analyses. It does **not** currently contain the separate GridSearchCV / 5-fold hyperparameter-tuning experiment discussed during earlier development; update the repository notebook before describing those experiments as part of the committed project.
+The committed notebook uses the 300-tree Random Forest for the explainability, fairness, and privacy analyses. Separate GridSearchCV / 5-fold hyperparameter-tuning experiments discussed during development are not part of the committed notebook and are not reported as project results.
+
+### Model diagnostics and improvement experiments (Appendix)
+
+To evaluate why performance remains moderate (~0.726 ROC-AUC, ~0.445 F1) without modifying the core 9-feature pipeline, an appendix in the notebook runs five diagnostic and follow-up experiments on the same 80/20 split:
+
+- **Overfitting vs. feature ceiling:** Train ROC-AUC is `0.7653` vs. Test ROC-AUC `0.7258` (F1 `0.4659` vs. `0.4444`), indicating mild overfitting but primarily an information ceiling in the available features.
+- **`lead_days` ablation:** A model using only `lead_days` already achieves `0.6987` Test ROC-AUC (`0.4335` F1), whereas removing `lead_days` drops Test ROC-AUC to `0.5790` (`0.3338` F1).
+- **Additional date/time features (zero leakage):** Adding appointment/booking day-of-week, booking hour, and a same-day indicator raises Test ROC-AUC to `0.7322` (RF) and `0.7325` (`HistGradientBoosting`, F1 `0.4472`).
+- **Strictly past-only patient history:** Computing prior appointment and no-show counts using only records completed before the current booking time (`36.1%` coverage) improves Test ROC-AUC to `0.7367`–`0.7369` (F1 `0.4508`–`0.4509`). Because this requires `PatientId` during feature construction, it is kept out of the main privacy-preserving model.
+- **Training-set threshold tuning (5-fold OOF):** Adjusting the decision threshold from `0.50` to `0.520` inside training raises Accuracy (`0.5799 → 0.6174`) and Precision (`0.3032 → 0.3152`) while lowering Recall (`0.8322 → 0.7629`), with only a marginal F1 change (`0.4444 → 0.4461`).
+
+Overall, leakage-free performance on this 6-week dataset plateaus around `0.73–0.74` ROC-AUC and `~0.45` F1; meaningful gains would require richer external/clinical features rather than model changes alone.
 
 ## Explainability, fairness, and privacy
 
@@ -92,4 +105,4 @@ No manual CSV upload is required. The Kaggle source page remains the reference f
 - [Threat Map, Privacy and KVKK Notes](docs/threat_map.md)
 - [AI Use Log](prompts.md)
 
-The AI Use Log contains selected substantive prompts and a summary of the assistance used during development. It is not a verbatim transcript of every interaction, and both authors should review it for accuracy before submission.
+The AI Use Log contains selected substantive prompts and a summary of the assistance used during development; it is not a verbatim transcript of every interaction.

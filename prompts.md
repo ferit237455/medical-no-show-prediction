@@ -78,7 +78,7 @@ The team organized the notebook around the project's five main tasks and retaine
 
 **Validation and Scope**
 
-Cross-validation and GridSearchCV were discussed during development. However, the currently committed notebook does not contain a completed 5-fold cross-validation or GridSearchCV experiment. Therefore, no results from those procedures are reported as completed project experiments.
+Cross-validation and GridSearchCV were discussed during development. GridSearchCV hyperparameter tuning is not part of the committed notebook and is not reported as a completed experiment (a 5-fold out-of-fold threshold-tuning check was later added separately in the notebook Appendix).
 
 ## 4. GitHub Repository and Documentation Review
 
@@ -105,7 +105,7 @@ The student provided the repository link and requested a review of its structure
 
 **Validation**
 
-Documentation claims were compared with the committed notebook outputs and project report. In particular, model metrics and privacy findings were checked against executed results. Cross-validation and GridSearchCV were not described as completed experiments because they are absent from the committed notebook.
+Documentation claims were compared with the committed notebook outputs and project report. In particular, model metrics and privacy findings were checked against executed results. GridSearchCV hyperparameter tuning was not described as a completed experiment because it is absent from the committed notebook.
 
 ---
 
@@ -116,3 +116,5 @@ AI tools were used as supporting tools throughout the project. Their assistance 
 The students conducted the project experiments in Google Colab, reviewed the outputs, made the final project decisions, and are responsible for the correctness of the submitted work. AI-generated suggestions were not treated as experimental results without verification against the project implementation.
 
 The prompts included above are selected substantive examples, not a complete transcript of every AI interaction.
+
+In addition to ChatGPT (shown in the examples above), Gemini was also used as a secondary review tool for repository consistency checks and final documentation verification.

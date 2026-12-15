@@ -69,3 +69,10 @@ The notebook's k-anonymity generalization obtains k=5 after grouping age into 10
 - Group fairness is currently checked for Gender only; age and neighbourhood analyses should be expanded.
 - Hyperparameter selection and repeated use of the same holdout set can make the reported test result optimistic. A fresh holdout or nested validation would be preferable for a final study.
 - A model score should only support a voluntary reminder workflow with human oversight, not clinical or eligibility decisions.
+
+## 8. Follow-up diagnostic and improvement experiments
+An appendix at the end of `notebooks/medical_no_show_project.ipynb` investigates why test performance remains moderate without altering the core 9-feature model above:
+- **Train vs. test check:** Train ROC-AUC `0.7653` vs. Test ROC-AUC `0.7258` (F1 `0.4659` vs. `0.4444`) shows that the main bottleneck is feature signal strength rather than severe overfitting.
+- **`lead_days` ablation:** Using only `lead_days` yields `0.6987` Test ROC-AUC (`0.4335` F1); excluding `lead_days` drops Test ROC-AUC to `0.5790` (`0.3338` F1).
+- **Feature and model experiments:** Adding leakage-free date/time features reaches `0.7325` Test ROC-AUC (`HistGradientBoosting`, F1 `0.4472`). Adding strictly past-only patient history (`36.1%` row coverage) reaches `0.7369` Test ROC-AUC (`0.4508`–`0.4509` F1), though it is excluded from the primary model due to `PatientId`/privacy considerations. Tuning the decision threshold via 5-fold OOF (`t = 0.520`) trades Recall (`0.8322 → 0.7629`) for higher Precision (`0.3032 → 0.3152`) and Accuracy (`0.5799 → 0.6174`) with minimal F1 gain (`0.4461`).
+- **Takeaway:** On this 6-week dataset, leakage-free models plateau near `0.74` ROC-AUC and `0.45` F1; substantial improvements would require additional data sources (e.g., clinic specialty, transport/distance, or longer-term patient history).
