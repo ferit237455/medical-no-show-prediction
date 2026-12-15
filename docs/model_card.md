@@ -52,12 +52,10 @@ SHAP and permutation importance describe how this fitted model uses patterns in 
 
 ## 6. Fairness and privacy findings
 The notebook compares performance by Gender:
-| Group | n | Accuracy | Precision (Yes) | Recall (Yes) | F1 (Yes) |
-|---|---:|---:|---:|---:|---:|
-| Female (F) | 14,273 | 0.5668 | 0.2991 | 0.8579 | 0.4435 |
-| Male (M) | 7,832 | 0.6044 | 0.3120 | 0.7860 | 0.421* |
-
-*The male F1 figure is rounded from the committed notebook's fairness table and should be verified after the final notebook run.
+| Group | n | Accuracy | Precision (Yes) | Recall (Yes) | F1 (Yes) | Positive prediction rate | False positive rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Female (F) | 14,273 | 0.5668 | 0.2991 | 0.8579 | 0.4435 | 0.5772 | 0.5065 |
+| Male (M) | 7,832 | 0.6044 | 0.3120 | 0.7863 | 0.4468 | 0.5119 | 0.4419 |
 
 The notebook's k-anonymity generalization obtains k=5 after grouping age into 10-year ranges and removing neighbourhood and gender. On the same test indices, the model comparison output was:
 - Original: accuracy 0.5801, precision 0.3033, recall 0.8324, F1 0.4446.
