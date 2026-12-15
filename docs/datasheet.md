@@ -5,7 +5,7 @@
 - **File:** `KaggleV2-May-2016.csv`
 - **Source:** [Kaggle — joniarroba/noshowappointments](https://www.kaggle.com/datasets/joniarroba/noshowappointments)
 - **Location represented:** Public-clinic appointment records from Vitória, Espírito Santo, Brazil.
-- **Period:** The records span 2016 (the dataset is commonly referred to as the May 2016 extract; scheduling and appointment dates extend across April–June 2016).
+- **Period:** The records are from 2016 (the dataset is commonly referred to as the May 2016 extract; scheduling and appointment dates extend across April–June 2016).
 - **Rows and columns:** 110,527 rows and 14 columns.
 - **Task:** Binary classification.
 - **Target:** `No-show` (`Yes` = did not attend; `No` = attended).
@@ -31,7 +31,7 @@ The target is imbalanced; accuracy alone is not sufficient for evaluation.
 | `ScheduledDay` | Booking timestamp; parsed as UTC datetime and used to derive `lead_days`, then excluded from curated features. |
 | `AppointmentDay` | Appointment date; parsed as UTC datetime and used to derive `lead_days`, then excluded from curated features. |
 | `Age` | Age in years; invalid negative record removed; retained as feature. |
-| `Neighbourhood` | Neighbourhood label; retained as feature and a quasi-identifier. |
+| `Neighbourhood` | Where the appointment takes place; retained as a feature and treated as a quasi-identifier. |
 | `Scholarship` | Bolsa Família scholarship indicator; retained as feature. |
 | `Hipertension`, `Diabetes`, `Alcoholism`, `Handcap` | Health-related indicators/categories; retained as features. Interpret `Handcap` as a dataset code, not a percentage. |
 | `SMS_received` | SMS indicator; excluded because its availability at the intended prediction time is uncertain and could introduce temporal leakage. |
