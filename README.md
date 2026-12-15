@@ -92,4 +92,4 @@ No manual CSV upload is required. The Kaggle source page remains the reference f
 - [Threat Map, Privacy and KVKK Notes](docs/threat_map.md)
 - [AI Use Log](prompts.md)
 
-The AI use log is a draft and must be reviewed by both authors to ensure it accurately reflects the prompts used, the outputs received, changes made, and validation performed.
+The AI Use Log contains selected substantive prompts and a summary of the assistance used during development. It is not a verbatim transcript of every interaction, and both authors should review it for accuracy before submission.

@@ -1,13 +1,12 @@
-
 # Raw Data
 
 This directory is reserved for the original dataset used in the project.
 
 ## Why is the dataset not included in this repository?
 
-The original dataset contains personal and sensitive information, including patient identifiers and health-related attributes. Although the dataset is publicly available on Kaggle under the CC BY-NC-SA 4.0 license, redistributing the raw records in a public GitHub repository raises additional privacy concerns.
+The raw records include patient identifiers and health-related attributes. To avoid unnecessary redistribution and additional privacy or re-identification risks, the CSV file is not committed to the public GitHub repository.
 
-For this reason, the CSV file is not uploaded to GitHub.
+This decision is separate from the dataset's license terms. The Kaggle dataset page is the authoritative source for the current license notice. Project materials cite **CC BY-NC-SA 4.0**; verify the license directly on the source page before reusing or redistributing the dataset.
 
 ## How is the data obtained?
 
